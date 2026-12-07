@@ -1,5 +1,5 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "runcoach-evimarit-em1-r5";
+const CACHE = "runcoach-evimarit-em1-r6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const ASSETS = [
   "./stemcoach.js?v=sc2",
   "./deelkaart.css?v=dk1",
   "./deelkaart.js?v=dk1",
+  "./racedag.css?v=rd1",
+  "./racedag.js?v=rd1",
   "./coach.jpg",
   "./coach-logo.png",
   "./bartlopen-runcoach.png",
