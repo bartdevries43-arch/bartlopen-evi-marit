@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Evi & Marit · Kwart marathon · bartlopen</title>
+    <meta name="description" content="Het schema van Evi en Marit naar de kwart marathon van Rotterdam: 18 weken, twee keer per week, onder het uur. Met coaching, voortgang en badges." />
+    <meta name="theme-color" content="#142251" />
+    <!-- Social preview (WhatsApp, Insta, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bartlopen Run Coach" />
+    <meta property="og:title" content="Evi & Marit · op naar de kwart marathon" />
+    <meta property="og:description" content="Het schema van Evi en Marit naar de kwart marathon van Rotterdam: 18 weken, twee keer per week, onder het uur. Met coaching, voortgang en badges." />
+    <meta property="og:url" content="https://bartdevries43-arch.github.io/bartlopen-evi-marit/" />
+    <meta property="og:image" content="https://bartdevries43-arch.github.io/bartlopen-evi-marit/bartlopen-runcoach.png?v=2-rec-smal-wk-opslag3-kop" />
+    <meta property="og:image:secure_url" content="https://bartdevries43-arch.github.io/bartlopen-evi-marit/bartlopen-runcoach.png?v=2-rec-smal-wk-opslag3-kop" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:alt" content="bartlopen Run Coach · Coach Bart" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Evi & Marit" />
+    <link rel="stylesheet" href="styles.css?v=em1" />
+    <link rel="stylesheet" href="gevoel.css?v=gv2" />
+    <link rel="stylesheet" href="weekrapport.css?v=wr1" />
+    <link rel="stylesheet" href="stemcoach.css?v=sc1" />
+  </head>
+  <body>
+    <div id="splash" class="splash" aria-hidden="true">
+      <div class="splash-inner">
+        <span class="splash-mark">bl</span>
+        <span class="splash-word">bartlopen</span>
+        <span class="splash-tag">RUN COACH</span>
+      </div>
+    </div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button hidden" id="backButton" type="button" aria-label="Terug">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="topbar-title">
+          <p class="kicker">Run Coach · <span id="brandHandle">@bartlopen</span></p>
+          <h1 id="appName">Evi & Marit</h1>
+        </div>
+        <button class="icon-button" id="resetButton" type="button" aria-label="Voortgang wissen" title="Voortgang wissen">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </header>
+
+      <main>
+        <!-- ============ HOME ============ -->
+        <div id="listView">
+          <!-- Hero met voortgangsring -->
+          <section class="hero reveal">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <img class="brand-logo" src="coach-logo.png" alt="bartlopen · Run Coach" />
+            <div class="hero-top">
+              <div class="hero-copy">
+                <p class="hero-kicker">Doel</p>
+                <h2 id="goalText">Kwart marathon onder het uur</h2>
+                <p class="hero-runner">voor <strong id="runnerName">Evi & Marit</strong></p>
+                <p class="hero-motto" id="heroMotto">Klaar voor de start? 🔥</p>
+              </div>
+              <div class="ring-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="ring">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#5fd0ff" />
+                      <stop offset="1" stop-color="#3f6fff" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="52" />
+                  <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="ring-label"><strong id="ringPct">0%</strong><span>klaar</span></div>
+              </div>
+            </div>
+            <div class="hero-subgoal">
+              <span>🏅 Doelrace · zondag 11 april 2027</span>
+              <strong>Kwart marathon Rotterdam · 10,55 km</strong>
+            </div>
+            <div class="duo-switch is-kiezen" id="duoSwitch"></div>
+          </section>
+
+          <!-- Strava-achtige stats -->
+          <section class="stats-grid reveal">
+            <div class="stat-tile"><span class="stat-val" data-count="0" id="statDone">0</span><span class="stat-label">trainingen</span></div>
+            <div class="stat-tile"><span class="stat-val" data-count="0" data-suffix=" km" id="statKm">0</span><span class="stat-label">gelopen</span></div>
+            <div class="stat-tile"><span class="stat-val" data-count="0" id="statStreak">0</span><span class="stat-label">reeks 🔥</span></div>
+            <div class="stat-tile"><span class="stat-val" id="statWeek">0/2</span><span class="stat-label">deze week</span></div>
+          </section>
+
+          <!-- Volgende training -->
+          <section class="nextup reveal" id="nextUp"></section>
+
+          <!-- Persoonlijke planning: vakanties en tussentijdse races -->
+          <section class="panel planning-panel reveal" id="planningPanel">
+            <div class="planning-head">
+              <div>
+                <p class="section-kicker">Flexibel schema</p>
+                <h3>Jouw planning</h3>
+                <p>Voeg een vakantie of tussentijdse race toe. Je ziet meteen wat dat voor je trainingsweek betekent.</p>
+              </div>
+              <button class="btn-add" id="togglePlanningForm" type="button" aria-expanded="false" aria-controls="planningForm">＋ Toevoegen</button>
+            </div>
+            <div id="planningList" class="planning-list"></div>
+            <form id="planningForm" class="planning-form hidden">
+              <div class="form-grid">
+                <label>Type
+                  <select id="planType">
+                    <option value="race">🏁 Tussentijdse race</option>
+                    <option value="vacation">🌴 Vakantie</option>
+                    <option value="rest">🩹 Rust / blessure</option>
+                  </select>
+                </label>
+                <label>Naam
+                  <input id="planTitle" type="text" maxlength="60" placeholder="bv. 10 km Rotterdam" required />
+                </label>
+                <label>Vanaf
+                  <input id="planStart" type="date" required />
+                </label>
+                <label>Tot en met
+                  <input id="planEnd" type="date" />
+                </label>
+                <label class="full">Notitie
+                  <textarea id="planNote" rows="2" maxlength="180" placeholder="Wat wil je onthouden?"></textarea>
+                </label>
+              </div>
+              <div class="planning-actions">
+                <button class="btn-primary" type="submit">Bewaar in schema</button>
+                <button class="btn-ghost" id="cancelPlanning" type="button">Annuleren</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Weekvolume-grafiek -->
+          <section class="panel reveal">
+            <h3 class="panel-head">Weekvolume <span class="panel-sub">km · gepland · gedaan</span></h3>
+            <div class="chart" id="volumeChart"></div>
+          </section>
+
+          <!-- Tempozones -->
+          <section class="panel reveal">
+            <h3 class="panel-head">Tempozones <span class="panel-sub">op gevoel / RPE</span></h3>
+            <div class="zones" id="zonesList"></div>
+          </section>
+
+          <!-- Schema -->
+          <section class="weeks">
+            <h3 class="phase-head reveal">Het schema · 39 weken</h3>
+            <div id="weeksList"></div>
+          </section>
+
+          <!-- Badges -->
+          <section class="badges">
+            <h3 class="phase-head reveal">Badges</h3>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </section>
+
+          <!-- Advies -->
+          <section class="info">
+            <h3 class="phase-head reveal">Coach-advies</h3>
+            <!-- coachtip:start -->
+            <div class="coachtips">
+              <input type="radio" name="ct-tab" id="ct-t-slaap" checked />
+              <input type="radio" name="ct-tab" id="ct-t-kracht" />
+              <input type="radio" name="ct-tab" id="ct-t-rustig" />
+              <input type="radio" name="ct-tab" id="ct-t-schoenen" />
+              <div class="ct-tabs">
+                <label for="ct-t-slaap"><span aria-hidden="true">😴</span>Slaap</label>
+                <label for="ct-t-kracht"><span aria-hidden="true">💪</span>Kracht</label>
+                <label for="ct-t-rustig"><span aria-hidden="true">🐢</span>Rustig</label>
+                <label for="ct-t-schoenen"><span aria-hidden="true">👟</span>Schoenen</label>
+              </div>
+            <details class="coachtip ct-p-slaap" id="coachtip-slaap" data-emoji="😴">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Slaap is ook training</h4>
+                <p class="ct-lead">Je wordt sterker tussen je trainingen, niet tijdens. En dat gebeurt vooral 's nachts.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>1,8×</b><span>zoveel kans op een blessure bij lopers die slecht slapen</span></div>
+                <div class="ct-rot" role="img" aria-label="Acht blokjes voor acht uur slaap">
+                  <div class="ct-pills ct-pills-uur"><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span></div>
+                  <small>streef naar 7 tot 9 uur</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">🛠️</span><p><b>Waarom het werkt</b>Tijdens je slaap herstellen je spieren en word je sterker van je training. Slaap je slecht, dan blijft dat werk liggen.</p></li><li><span class="ct-ico">⏰</span><p><b>Vaste tijden</b>Ga elke dag rond dezelfde tijd naar bed en sta rond dezelfde tijd op, ook in het weekend.</p></li><li><span class="ct-ico">📱</span><p><b>Rustig afsluiten</b>Leg je telefoon een half uur voor het slapen weg. Een koele, donkere kamer helpt ook.</p></li><li><span class="ct-ico">🔋</span><p><b>Slecht geslapen?</b>Maak je training dan korter of rustiger. Een pittige training na een slechte nacht levert weinig op.</p></li></ul>
+              <p class="ct-bron">Onderzoek bij 425 recreatieve lopers: wie slecht sliep, had 1,8 keer zoveel kans op een blessure (TU Eindhoven, 2025). Het gaat om een verband, niet om een harde oorzaak.</p>
+              </div>
+            </details>
+            <details class="coachtip ct-p-kracht" id="coachtip-kracht" data-emoji="💪">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Kracht in 10 minuten</h4>
+                <p class="ct-lead">Tien minuten, twee keer per week. Geen gym nodig, gewoon thuis.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>2×10</b><span>minuten per week, meer hoeft niet</span></div>
+                <div class="ct-rot" role="img" aria-label="Vier oefeningen: squat, lunge, kuitheffen en bruggetje">
+                  <div class="ct-pills ct-pills-ex"><span class="ct-run ct-ex">Squat</span><span class="ct-run ct-ex">Lunge</span><span class="ct-run ct-ex">Kuit</span><span class="ct-run ct-ex">Brug</span></div>
+                  <small>2 rondes, thuis op de mat</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">✅</span><p><b>Waarom het werkt</b>Sterke benen en heupen houden je houding vast als je moe wordt. Zo loop je zuiniger en zak je minder in.</p></li><li><span class="ct-ico">🏋️</span><p><b>De vier oefeningen</b>Squat, lunge, kuitheffen en een bruggetje. Doe er 10 tot 15 van, twee rondes. Te makkelijk? Ga langzamer of doe ze op één been.</p></li><li><span class="ct-ico">📅</span><p><b>Wanneer?</b>Twee keer per week, na een rustige loop of op een rustdag. Niet vlak voor een pittige training. Spierpijn in het begin is normaal.</p></li><li><span class="ct-ico">🏟️</span><p><b>Al naar de sportschool?</b>Top, dan doe je dit al bijna. Zorg wel dat er altijd been- en heupoefeningen in zitten.</p></li></ul>
+              <p class="ct-bron">Krachttraining maakt lopers zuiniger: ze gebruiken minder energie bij hetzelfde tempo (overzichtsstudie Balsalobre-Fernández e.a., 2016). Dat het blessures voorkomt is minder zeker.</p>
+              </div>
+            </details>
+            <details class="coachtip ct-p-rustig" id="coachtip-rustig" data-emoji="🐢">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Rustig is écht rustig</h4>
+                <p class="ct-lead">De meeste lopers lopen hun rustige rondjes te hard. Juist langzamer maakt je sneller.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>80%</b><span>van je looptijd hoort rustig te voelen</span></div>
+                <div class="ct-rot" role="img" aria-label="Acht van de tien blokjes rustig, twee pittig">
+                  <div class="ct-pills ct-pills-10"><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-h"></span><span class="ct-run ct-h"></span></div>
+                  <small>8 rustig · 2 pittig</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">🗣️</span><p><b>De praattest</b>Kun je hele zinnen praten? Dan zit je goed. Komen er alleen nog losse woorden uit? Dan ga je te hard.</p></li><li><span class="ct-ico">🐢</span><p><b>Het voelt bijna te makkelijk</b>Dat klopt. Zo bouw je je conditie op zonder moe te worden, en houd je energie over voor je pittige trainingen.</p></li><li><span class="ct-ico">⚡</span><p><b>Ook pittig is vooral rustig</b>Inlopen, uitlopen en de pauzes tussen je blokken loop je rustig. Alleen de blokken zelf zijn hard.</p></li><li><span class="ct-ico">🌬️</span><p><b>Gevoel gaat voor tempo</b>Wind, warmte of een drukke dag? Loop dan gewoon langzamer bij hetzelfde gevoel. Dat is precies goed.</p></li></ul>
+              <p class="ct-bron">Recreatieve lopers die 10 weken zo trainden, gingen meer vooruit dan lopers die half om half trainden (5% tegenover 3,6% op de 10 km, Muñoz e.a., 2014).</p>
+              </div>
+            </details>
+            <details class="coachtip ct-p-schoenen" id="coachtip-schoenen" data-emoji="👟">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Wissel twee paar schoenen af</h4>
+                <p class="ct-lead">Een simpele gewoonte die je benen echt helpt.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>39%</b><span>minder kans op een blessure bij lopers die afwisselden</span></div>
+                <div class="ct-rot" role="img" aria-label="Om en om lopen op paar A en paar B">
+                  <div class="ct-pills "><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span></div>
+                  <small>om en om, elke training</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">🔄</span><p><b>Waarom het werkt</b>Elk paar landt net iets anders. Zo krijgt niet steeds hetzelfde plekje in je benen de klap.</p></li><li><span class="ct-ico">💸</span><p><b>Het hoeft niet duur</b>Je tweede paar mag een ouder of ander model zijn. Juist een ander model geeft afwisseling.</p></li><li><span class="ct-ico">🛒</span><p><b>Slim kopen</b>Koop je nieuwe paar als het oude nog niet op is. Dan heb je vanzelf twee paar om af te wisselen.</p></li><li><span class="ct-ico">📏</span><p><b>Wanneer zijn ze op?</b>Rond 600 tot 800 km. Eerder als de zool hard en ingezakt voelt, of als je ineens pijntjes krijgt.</p></li></ul>
+              <p class="ct-bron">Onderzoek bij 264 recreatieve lopers, 22 weken lang (Malisoux, 2013). Geen garantie, wel een makkelijke winst.</p>
+              </div>
+            </details>
+            </div>
+            <!-- coachtip:end -->
+            <div class="info-grid" id="infoList"></div>
+          </section>
+        </div>
+
+        <!-- ============ DETAIL ============ -->
+        <div id="detailView" class="hidden">
+          <p class="detail-eyebrow" id="detailTitle"></p>
+          <div id="detailBody"></div>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <section class="data-card">
+          <h3 class="panel-head">Voortgang &amp; back-up</h3>
+          <p class="data-note">Je voortgang staat alleen op dit apparaat. Wis je je browsergegevens, dan is hij weg. Maak dus af en toe een back-up, dan kun je 'm altijd terugzetten of op een ander apparaat inladen.</p>
+          <div class="data-row">
+            <button class="btn-ghost" id="exportBtn" type="button">⬇︎ Back-up opslaan</button>
+            <button class="btn-ghost" id="importBtn" type="button">⬆︎ Back-up laden</button>
+            <button class="btn-ghost" id="pdfBtn" type="button">▤ Schema als PDF</button>
+            <button class="btn-ghost" id="calendarBtn" type="button">🗓 Agenda-bestand</button>
+          </div>
+          <p class="data-note data-note-bottom">Het agenda-bestand werkt met Apple Agenda, Google Agenda en Android. Kies bij PDF voor ‘Bewaar als PDF’ in het afdrukvenster.</p>
+          <p class="data-note" id="lastSaved"></p>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </section>
+        <p class="foot-credit" id="footCredit">Coaching door Coach Bart · TikTok <strong>@bartlopen</strong> 🏃‍♀️</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js?v=em1"></script>
+
+    <script src="gevoel.js?v=gv2"></script>
+    <script src="weekrapport.js?v=wr1"></script>
+    <script src="stemcoach.js?v=sc1"></script>
+  </body>
+</html>
